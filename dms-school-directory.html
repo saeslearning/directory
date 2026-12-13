@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhahran Middle School — Faculty & Staff Directory (2026–2027)</title>
+    <style>
+        :root {
+            --primary: #0f2942;
+            --primary-light: #1e466e;
+            --accent: #008080;
+            --accent-hover: #006666;
+            --bg-body: #f4f7f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --badge-bg: #e0f2fe;
+            --badge-t #0369a1;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scrollbar-gutter: stable;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 2.5rem 1.5rem 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .header-inner {
+            position: relative;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 160px;
+        }
+
+        .school-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            backdrop-filter: blur(4px);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1600px;
+            margin: 1.5rem auto 3rem auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Search & Filter Bar */
+        .controls-card, .faculty-controls {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .controls-card {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        .faculty-controls {
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .search-input-wrap {
+            flex: 1 1 300px;
+            position: relative;
+        }
+
+        .search-input-wrap svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            width: 18px;
+            height: 18px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        input[type="text"] {
+            padding-left: 2.5rem;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.12);
+        }
+
+        .filter-select {
+            flex: 0 1 200px;
+        }
+
+        /* Tabs */
+        .nav-tabs {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.35rem;
+            padding: 0 0.35rem;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 0 0 auto;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 0.8rem 1.2rem 0.7rem;
+            border-radius: 8px 8px 0 0;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s, border-color 0.2s;
+            text-align: center;
+            white-space: nowrap;
+            line-height: 1.3;
+        }
+
+        .tab-icon {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .tab-btn:not(.active):hover {
+            background: #f1f6f8;
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: rgba(0, 128, 128, 0.08);
+            border-bottom-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .tab-btn:focus-visible {
+            outline: 3px solid rgba(0, 128, 128, 0.35);
+            outline-offset: 2px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .view-switch {
+            display: inline-flex;
+            padding: 0.2rem;
+            gap: 0.2rem;
+            background: #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .stats-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border: none;
+            border-radius: 6px;
+            padding: 0.4rem 0.65rem;
+            background: transparent;
+            color: var(--text-muted);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .view-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .view-btn:hover {
+            color: var(--text-main);
+        }
+
+        .view-btn.active {
+            background: var(--bg-card);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Grid Layout */
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .staff-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .name-block {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .staff-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+            word-wrap: break-word;
+        }
+
+        .location-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-bldg {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+        }
+
+        .badge-rm {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .badge-pa {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .card-details {
+            min-width: 0;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            max-width: 100%;
+            gap: 0.6rem;
+            color: var(--text-main);
+        }
+
+        .detail-row svg {
+            width: 15px;
+            height: 15px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .detail-row a {
+            flex: 1 1 auto;
+            min-width: 0;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .detail-row a:hover {
+            text-decoration: underline;
+            color: var(--accent-hover);
+        }
+
+        .directory-grid.list-view {
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+        }
+
+        .directory-header {
+            display: none;
+            grid-template-columns: minmax(110px, 0.9fr) minmax(110px, 0.9fr) minmax(110px, 0.8fr) minmax(70px, 0.5fr) minmax(70px, 0.5fr) minmax(60px, 0.4fr) minmax(300px, 2fr);
+            gap: 0.75rem;
+            align-items: center;
+            padding: 0 1.1rem 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .directory-grid.list-view .directory-header {
+            display: grid;
+        }
+
+        .sort-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.35rem;
+            border: none;
+            padding: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+        }
+
+        .directory-label {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .sort-button::after {
+            content: '↕';
+            font-size: 0.8rem;
+            opacity: 0.55;
+        }
+
+        .sort-button.active::after {
+            content: '↑';
+            color: var(--accent);
+            opacity: 1;
+        }
+
+        .sort-button.active.desc::after {
+            content: '↓';
+        }
+
+        .list-view .staff-card {
+            display: grid;
+            grid-template-columns: minmax(110px, 0.9fr) minmax(110px, 0.9fr) minmax(110px, 0.8fr) minmax(70px, 0.5fr) minmax(70px, 0.5fr) minmax(60px, 0.4fr) minmax(300px, 2fr);
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.1rem;
+        }
+
+        .staff-field {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .staff-last, .staff-first, .staff-location {
+            display: none;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .staff-role {
+            display: none;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .list-view .staff-last, .list-view .staff-first, .list-view .staff-location, .list-view .staff-role {
+            display: block;
+        }
+
+        .list-view .card-header, .thumb-only {
+            display: none;
+        }
+
+        .list-view .location-tags {
+            display: none;
+        }
+
+        .list-location {
+            display: none;
+        }
+
+        .directory-grid:not(.list-view) .card-header {
+            margin-bottom: 0.5rem;
+        }
+
+        .list-view .card-details {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.75rem 1.25rem;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        /* Secondary Sections (Rooms & Group Emails) */
+        .section-panel {
+            display: none;
+        }
+
+        .section-panel.active {
+            display: block;
+            max-height: calc(100vh - 24rem);
+            min-height: 14rem;
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 #e8eef2;
+            overscroll-behavior: contain;
+            border: 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-card h3 {
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .info-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .email-pill {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+
+        .copy-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px dashed var(--border-color);
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .print-launch {
+            display: block;
+            margin: 1rem auto 0;
+        }
+
+        header .print-launch {
+            position: absolute;
+            right: 6%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0;
+            background: white;
+            border-color: white;
+            color: var(--primary);
+        }
+
+        .print-button {
+            border: 1px solid var(--primary);
+            border-radius: 6px;
+            padding: 0.55rem 0.9rem;
+            background: var(--primary);
+            color: white;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .print-dialog {
+            width: min(1200px, 94vw);
+            max-height: 90vh;
+            margin: auto;
+            padding: 0;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-main);
+            background: white;
+        }
+
+        .print-dialog::backdrop {
+            background: rgba(15, 41, 66, 0.6);
+        }
+
+        .print-toolbar {
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            background: white;
+        }
+
+        .print-toolbar h2 { font-size: 1.1rem; }
+        .print-toolbar p { font-size: 0.85rem; color: var(--text-muted); }
+        .print-toolbar-actions { display: flex; gap: 0.5rem; }
+        .print-document { padding: 1.5rem; color: #111; }
+        .print-document h1 { font-size: 1.4rem; }
+        .print-document h2 { margin: 1.5rem 0 0.6rem; font-size: 1.1rem; }
+        .print-table-wrap { overflow-x: auto; }
+        .print-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+        .print-table th, .print-table td {
+            border: 1px solid #bbb;
+            padding: 0.4rem;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+        .print-table th { background: #f1f5f9; }
+        .print-table tbody tr:nth-child(even) td { background: #f8fafc; }
+
+        .print-email-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            list-style: none;
+            font-size: 0.75rem;
+        }
+
+        .print-email-list li {
+            padding: 0.5rem;
+            border-bottom: 1px solid #bbb;
+            overflow-wrap: anywhere;
+            break-inside: avoid;
+        }
+
+        @page { size: portrait; margin: 8mm; }
+
+        @media print {
+            html, body { height: auto; overflow: visible; background: white; scrollbar-gutter: auto; }
+            body > :not(.print-dialog) { display: none !important; }
+            .print-dialog {
+                display: block !important;
+                position: static;
+                width: 100%;
+                max-width: none;
+                height: auto;
+                max-height: none;
+                margin: 0;
+                padding: 0;
+                overflow: visible;
+                border: 0;
+                border-radius: 0;
+            }
+            .print-dialog::backdrop, .print-toolbar { display: none; }
+            .print-document { padding: 0; font-size: 7.5pt; line-height: 1.15; }
+            .print-document h1 { margin-bottom: 3pt; font-size: 13pt; }
+            .print-document h2 { margin: 7pt 0 3pt; font-size: 9pt; }
+            .print-table-wrap { overflow: visible; }
+            .print-table { table-layout: fixed; font-size: 6.5pt; line-height: 1.1; }
+            .print-email-list { font-size: 7pt; line-height: 1.1; }
+            .print-table th, .print-table td { padding: 1.5pt 2pt; }
+            .print-email-list li { padding: 2pt 3pt; }
+            .print-table.staff-print-table th:nth-child(1),
+            .print-table.staff-print-table td:nth-child(1) { width: 12%; }
+            .print-table.staff-print-table th:nth-child(2),
+            .print-table.staff-print-table td:nth-child(2) { width: 11%; }
+            .print-table.staff-print-table th:nth-child(3),
+            .print-table.staff-print-table td:nth-child(3) { width: 7%; }
+            .print-table.staff-print-table th:nth-child(4),
+            .print-table.staff-print-table td:nth-child(4) { width: 6%; }
+            .print-table.staff-print-table th:nth-child(5),
+            .print-table.staff-print-table td:nth-child(5) { width: 7%; }
+            .print-table.staff-print-table th:nth-child(6),
+            .print-table.staff-print-table td:nth-child(6) { width: 5%; }
+            .print-table.staff-print-table th:nth-child(9),
+            .print-table.staff-print-table td:nth-child(9) { width: 22%; }
+            .print-table thead { display: table-header-group; }
+            .print-table tr { break-inside: avoid; }
+            .print-table, .print-table tbody tr td {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-document h2 { break-after: avoid; }
+        }
+
+        @media (max-width: 900px) {
+            .directory-grid.list-view .directory-header {
+                display: none;
+            }
+            .list-view .staff-card {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: start;
+                gap: 0.8rem;
+            }
+            .list-view .location-tags, .list-view .card-details {
+                grid-column: 1 / -1;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .list-view .card-details {
+                justify-content: flex-start;
+                padding-top: 0.75rem;
+                border-top: 1px solid #f1f5f9;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-inner { padding: 0; }
+            header .print-launch {
+                position: static;
+                transform: none;
+                margin: 1rem 0 0 auto;
+            }
+            h1 { font-size: 1.5rem; }
+            .filter-select { flex: 1 1 100%; }
+            .stats-bar { align-items: flex-start; }
+            .view-btn span { display: none; }
+            .nav-tabs {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.15rem;
+                overflow: hidden;
+            }
+            .tab-btn {
+                flex-direction: column;
+                gap: 0.25rem;
+                padding: 0.65rem 0.25rem 0.55rem;
+                white-space: normal;
+                font-size: 0.78rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <h1>Dhahran Middle School Directory</h1>
+        <p class="subtitle">Faculty, Staff, Campus Locations, Extensions & Departmental Distribution Lists</p>
+        <button class="print-button print-launch" type="button" id="openPrintPreview">Print directory</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="controls-card">
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="faculty">
+                <svg class="tab-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20v-1.5a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5V20"></path><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a4.5 4.5 0 0 1 3.5 4.4V20"></path></svg>
+                <span>Faculty &amp; Staff</span>
+            </button>
+            <button class="tab-btn" data-tab="facilities">
+                <svg class="tab-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v17M2 21h20"></path><path d="M9 21v-4h6v4M8 6h1m6 0h1M8 10h1m6 0h1M8 14h1m6 0h1"></path></svg>
+                <span>Rooms &amp; Facilities</span>
+            </button>
+            <button class="tab-btn" data-tab="groups">
+                <svg class="tab-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="m3.5 6 8.5 7 8.5-7"></path></svg>
+                <span>Group Emails</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Faculty Tab -->
+    <div id="tab-faculty" class="section-panel active">
+        <div class="faculty-controls">
+            <div class="search-row">
+                <div class="search-input-wrap">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search by name, room, phone extension, or email...">
+                </div>
+                <select id="bldgFilter" class="filter-select">
+                    <option value="ALL">All Buildings</option>
+                    <option value="210">Building 210</option>
+                    <option value="213">Building 213 (Ibis)</option>
+                    <option value="214">Building 214 (Main)</option>
+                    <option value="222">Building 222</option>
+                    <option value="223">Building 223</option>
+                    <option value="224">Building 224</option>
+                    <option value="228">Building 228</option>
+                </select>
+            </div>
+        </div>
+        <div class="stats-bar">
+            <span id="resultCount">Showing all staff members</span>
+            <div class="stats-actions">
+                <span>Updated: Nov 18, 2026</span>
+                <div class="view-switch" role="group" aria-label="Directory view">
+                    <button class="view-btn" type="button" data-view="thumb" aria-pressed="false" title="Thumbnail view">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                        <span>Thumb</span>
+                    </button>
+                    <button class="view-btn active" type="button" data-view="list" aria-pressed="true" title="List view">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><circle cx="3" cy="6" r="1"></circle><circle cx="3" cy="12" r="1"></circle><circle cx="3" cy="18" r="1"></circle></svg>
+                        <span>List</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="directory-grid list-view" id="directoryGrid"></div>
+    </div>
+
+    <!-- Facilities Tab -->
+    <div id="tab-facilities" class="section-panel">
+        <div class="info-grid" id="facilitiesGrid"></div>
+    </div>
+
+    <!-- Group Emails Tab -->
+    <div id="tab-groups" class="section-panel">
+        <div class="info-grid" id="groupsGrid"></div>
+    </div>
+</div>
+
+<footer>
+    Dhahran Middle School • Faculty & Staff Organization Roster (2026–2027)
+</footer>
+
+<dialog class="print-dialog" id="printDialog" aria-labelledby="printPreviewTitle">
+    <div class="print-toolbar">
+        <div>
+            <h2 id="printPreviewTitle">Print preview</h2>
+            <p>All entries included. Choose Save as PDF in the print dialog to create a PDF.</p>
+        </div>
+        <div class="print-toolbar-actions">
+            <button class="print-button" type="button" id="printDirectory">Print / Save as PDF</button>
+            <button class="copy-btn" type="button" id="closePrintPreview" autofocus>Close</button>
+        </div>
+    </div>
+    <div class="print-document" id="printDocument"></div>
+</dialog>
+
+<script>
+    const staffData = [
+        { last: "Abegunde", first: "Dupsy", pa: "FO", phone: "877-1137", rm: "FO", bldg: "214", mobile: "055-620-6724", email: "mabegunde@saeslearning.com" },
+        { last: "Acero", first: "Ligia", pa: "FO", phone: "877-1586", rm: "310", bldg: "214", mobile: "0593616054 / +1-619-985-3878", email: "lacero@saeslearning.com" },
+        { last: "Al Mohsin", first: "Ruqayah", pa: "126", phone: "877-1274", rm: "2", bldg: "224", mobile: "059-849-9417", email: "ralmohsin@saeslearning.com" },
+        { last: "Al Radwan", first: "Walaa", pa: "127", phone: "877-1608", rm: "3", bldg: "224", mobile: "054-416-7378", email: "wradwan@saeslearning.com" },
+        { last: "Alderman", first: "Charlynn", pa: "133", phone: "877-1252", rm: "10", bldg: "224", mobile: "054-558-2670", email: "calderman@saeslearning.com" },
+        { last: "Alzahrani", first: "Asma", pa: "IT", phone: "877-1545", rm: "805-806", bldg: "214", mobile: "055-911-8292", email: "aalzahrani@saeslearning.com" },
+        { last: "Amjad/ Saeed", first: "Laila", pa: "167", phone: "877-1407", rm: "205", bldg: "210", mobile: "054-497-0423", email: "lsaeedamjad@saeslearning.com" },
+        { last: "Amlani", first: "Brian", pa: "179", phone: "877-1412", rm: "306", bldg: "214", mobile: "053-975-1856", email: "bamlani@saeslearning.com" },
+        { last: "Anderson", first: "Jeff", pa: "206", phone: "872-0995", rm: "105", bldg: "228", mobile: "055-689-5527", email: "janderson@saeslearning.com" },
+        { last: "Armoreda", first: "Tiffany", pa: "186/187", phone: "877-9376", rm: "917", bldg: "214", mobile: "050-464-3908", email: "tarmoreda@saeslearning.com" },
+        { last: "Armoreda", first: "Chris", pa: "203", phone: "877-1792", rm: "102", bldg: "228", mobile: "053-514-3672", email: "carmoreda@saeslearning.com" },
+        { last: "Armstrong", first: "Brad", pa: "", phone: "876-3331", rm: "102", bldg: "223", mobile: "050-734-9789", email: "barmstrong@saeslearning.com" },
+        { last: "Armstrong", first: "Rachel", pa: "137", phone: "877-1410", rm: "103", bldg: "210", mobile: "053-385-6094", email: "rarmstrong@saeslearning.com" },
+        { last: "Baylosis", first: "Leah", pa: "140", phone: "877-1312", rm: "106-108", bldg: "210", mobile: "050-032-9321", email: "lbaylosis@saeslearning.com" },
+        { last: "Bird", first: "Laurence", pa: "", phone: "872-0948", rm: "", bldg: "214", mobile: "058-008-8729", email: "labird@saeslearning.com" },
+        { last: "Blair", first: "Daniel", pa: "168", phone: "877-1427", rm: "206", bldg: "210", mobile: "054-243-4273", email: "dblair@saeslearning.com" },
+        { last: "Born", first: "Brad", pa: "P", phone: "875-2702", rm: "404", bldg: "214", mobile: "056-901-3657", email: "bsborn@saeslearning.com" },
+        { last: "Boyle", first: "Casey", pa: "133", phone: "877-1573", rm: "10", bldg: "224", mobile: "055-235-7649", email: "cboyle@saeslearning.com" },
+        { last: "Collins", first: "Gary", pa: "", phone: "872-2051", rm: "103", bldg: "223", mobile: "050-853-2396", email: "gcollins@saeslearning.com" },
+        { last: "Cooper", first: "Brent", pa: "", phone: "877-1677", rm: "207", bldg: "223", mobile: "053-396-5653", email: "bcooper@saeslearning.com" },
+        { last: "Cordero", first: "Jose", pa: "IT", phone: "877-1545", rm: "805-806", bldg: "214", mobile: "059-970-5915", email: "jcordero@saeslearnig.com" },
+        { last: "Crues", first: "Jameel", pa: "207", phone: "872-6618", rm: "107", bldg: "228", mobile: "055-829-2100", email: "jcrues@saeslearning.com" },
+        { last: "Cuttino", first: "Jennifer", pa: "128", phone: "877-1571", rm: "4", bldg: "224", mobile: "054-367-2231", email: "jcuttino@saeslearning.com" },
+        { last: "Cunningham", first: "Chris", pa: "211", phone: "872-0684", rm: "202", bldg: "228", mobile: "050-247-0300", email: "ccunningham@saeslearning.com" },
+        { last: "Cunningham", first: "Peter", pa: "156", phone: "877-1535", rm: "3rd St. Gym", bldg: "214", mobile: "053-230-0694", email: "pcunningham@saeslearning.com" },
+        { last: "Daniels", first: "Chris", pa: "", phone: "872-6737", rm: "101", bldg: "223", mobile: "053-384-3956", email: "cdaniels@saeslearning.com" },
+        { last: "Edmondson", first: "Shaun", pa: "156", phone: "872-8017", rm: "Ibis", bldg: "213", mobile: "053-297-8361", email: "sedmondson@saeslearning.com" },
+        { last: "Edwards", first: "Cory", pa: "", phone: "872-4454", rm: "407", bldg: "223", mobile: "053-995-4931", email: "csedwards@saeslearning.com" },
+        { last: "Flynn", first: "Christina", pa: "", phone: "872-2701", rm: "105", bldg: "223", mobile: "053-826-4002", email: "cflynn@saeslearning.com" },
+        { last: "Glanville", first: "Austin (Eric)", pa: "139", phone: "877-1409", rm: "105", bldg: "210", mobile: "055-186-7359", email: "eglanville@saeslearning.com" },
+        { last: "Gonzalez Chang", first: "Silvia", pa: "157", phone: "877-1644", rm: "109", bldg: "210", mobile: "053-557-7419", email: "spgonzalez@saeslearning.com" },
+        { last: "Graham", first: "Misha", pa: "210", phone: "877-1344", rm: "201A", bldg: "228", mobile: "055-861-0602", email: "mgraham@saeslearning.com" },
+        { last: "Harper", first: "Joe", pa: "103", phone: "872-1624", rm: "100", bldg: "228", mobile: "050-144-2052", email: "jharper@saeslearning.com" },
+        { last: "Henry", first: "Armando", pa: "177", phone: "872-1020", rm: "308", bldg: "214", mobile: "056-988-9419", email: "arhenry@saeslearning.com" },
+        { last: "Hinojosa", first: "Rita", pa: "269", phone: "877-1699", rm: "808", bldg: "214", mobile: "055-094-9046", email: "rhinojosa@saeslearning.com" },
+        { last: "Hollander", first: "Alex", pa: "170", phone: "877-1423", rm: "209", bldg: "210", mobile: "053-350-9648", email: "ahollander@saeslearning.com" },
+        { last: "Hollander", first: "Alex (Choir)", pa: "162", phone: "877-1418", rm: "115", bldg: "210", mobile: "053-350-9648", email: "ahollander@saeslearning.com" },
+        { last: "Hollander", first: "Danae", pa: "", phone: "873-8465", rm: "208", bldg: "223", mobile: "053-357-0169 / +1(713)637-9811", email: "dhollander@saeslearning.com" },
+        { last: "Hoquee", first: "Adrian", pa: "163", phone: "877-1422", rm: "201", bldg: "210", mobile: "053-283-4370", email: "ahoquee@saeslearning.com" },
+        { last: "Ishmael", first: "Gregory", pa: "215", phone: "872-0626", rm: "207", bldg: "228", mobile: "055-640-3771", email: "gishmael@saeslearning.com" },
+        { last: "Jackson", first: "Mark", pa: "164", phone: "877-1429", rm: "202", bldg: "210", mobile: "053-827-1479", email: "mjackson@saeslearning.com" },
+        { last: "Johnson", first: "Nina", pa: "AP", phone: "877-1271", rm: "406", bldg: "214", mobile: "055-790-1858", email: "njohnson@saeslearning.com" },
+        { last: "Jones", first: "Adam", pa: "LMC", phone: "877-1522", rm: "701", bldg: "214", mobile: "054-180-8642", email: "ajones@saeslearning.com" },
+        { last: "Jones", first: "Sam (Gym)", pa: "156", phone: "877-1535", rm: "3rd St Gym", bldg: "214", mobile: "053-982-9450", email: "sjones@saeslearning.com" },
+        { last: "Jones", first: "Sam", pa: "141", phone: "877-1408", rm: "107", bldg: "210", mobile: "053-982-9450", email: "sjones@saeslearning.com" },
+        { last: "Jones (Guthrie)", first: "Jennifer", pa: "152", phone: "877-1547", rm: "519-521", bldg: "214", mobile: "053-264-5319", email: "jjones@saeslearning.com" },
+        { last: "Kaufman", first: "Joe", pa: "", phone: "872-5634", rm: "402", bldg: "223", mobile: "058-261-5720", email: "jkaufman@saeslearning.com" },
+        { last: "Kaulbach", first: "Whitney", pa: "184", phone: "877-1448", rm: "304", bldg: "214", mobile: "055-259-7103", email: "wkaulbach@saeslearning.com" },
+        { last: "Kelly", first: "Kate", pa: "", phone: "877-1419", rm: "207", bldg: "210", mobile: "050-526-7729", email: "kkelly@saeslearning.com" },
+        { last: "Keniry", first: "April", pa: "185", phone: "877-1510", rm: "510", bldg: "214", mobile: "054-998-8658", email: "mkeniry@saeslearning.com" },
+        { last: "Lapierre", first: "Michelle", pa: "", phone: "", rm: "", bldg: "", mobile: "053-682-4386", email: "mlapierre@saeslearning.com" },
+        { last: "Livingstone", first: "Catherine", pa: "R", phone: "877-1208", rm: "310", bldg: "214", mobile: "053-238-4531", email: "clivingstone@saeslearning.com" },
+        { last: "Lewis", first: "Lamonda", pa: "181", phone: "877-1698", rm: "810", bldg: "214", mobile: "055-843-6062", email: "llewis@saeslearning.com" },
+        { last: "McGee", first: "Ty", pa: "AP", phone: "872-7674", rm: "408", bldg: "214", mobile: "053-230-0462", email: "tmcgee@saeslearning.com" },
+        { last: "McGee", first: "Leah", pa: "", phone: "872-6844", rm: "106", bldg: "223", mobile: "053-269-2758", email: "lmcgee@saeslearning.com" },
+        { last: "McGuinness", first: "John", pa: "196", phone: "877-1554", rm: "515", bldg: "214", mobile: "055-603-9643", email: "jmcguinness@saeslearning.com" },
+        { last: "Meinz", first: "John", pa: "172", phone: "877-1436", rm: "209", bldg: "210", mobile: "053-910-0366", email: "jmeinz@saeslearning.com" },
+        { last: "Metawea", first: "Manar", pa: "130", phone: "877-1587", rm: "7", bldg: "224", mobile: "059-929-6821", email: "mmetawea@saeslearning.com" },
+        { last: "Mulack", first: "Brian", pa: "", phone: "877-1423", rm: "209", bldg: "223", mobile: "053-975-1749", email: "bmulack@saeslearning.com" },
+        { last: "Murteza", first: "Imaan", pa: "204", phone: "877-1206", rm: "103", bldg: "228", mobile: "055-406-6623", email: "imurteza@saeslearning.com" },
+        { last: "Nathan", first: "Erin", pa: "154", phone: "877-1549", rm: "505", bldg: "214", mobile: "050-487-1150", email: "enathan@saeslearning.com" },
+        { last: "Newsome", first: "Fredrick", pa: "136", phone: "877-1424", rm: "102", bldg: "210", mobile: "054-252-3659", email: "fnewsome@saeslearning.com" },
+        { last: "Obermiller", first: "Ruby", pa: "165", phone: "877-1434", rm: "203", bldg: "210", mobile: "053-975-2418", email: "robermiller@saeslearning.com" },
+        { last: "Onasanya", first: "Dez (Purchasing)", pa: "132", phone: "877-1591", rm: "8", bldg: "224", mobile: "055-200-6100", email: "aonasanya@saeslearning.com" },
+        { last: "Parks", first: "Luke", pa: "156", phone: "872-7660", rm: "Ibis", bldg: "213", mobile: "053-731-5529", email: "lparks@saeslearning.com" },
+        { last: "Patel", first: "Vanessa", pa: "", phone: "872-4736", rm: "408", bldg: "223", mobile: "058-366-6316", email: "cpatel@saeslearning.com" },
+        { last: "Peasley", first: "Steven (Music)", pa: "160", phone: "877-1516", rm: "112", bldg: "210", mobile: "055-861-0468", email: "speasley@saeslearning.com" },
+        { last: "Peasley", first: "Steven (5th Music)", pa: "161", phone: "877-1262", rm: "111 & 113", bldg: "210", mobile: "055-861-0468", email: "speasley@saeslearning.com" },
+        { last: "Ramos", first: "Martha", pa: "IT", phone: "877-1545", rm: "805-806", bldg: "214", mobile: "050-294-3543", email: "mromero@saeslearning.com" },
+        { last: "Ramsay", first: "Patrick", pa: "209", phone: "872-0786", rm: "200", bldg: "228", mobile: "055-785-5107", email: "pramsay@saeslearning.com" },
+        { last: "Rashdan", first: "Loubna", pa: "LMC", phone: "877-1525", rm: "701", bldg: "214", mobile: "055-579-2483", email: "lrashdan@saeslearning.com" },
+        { last: "Rehman", first: "Humaira", pa: "TK", phone: "862-2117", rm: "405", bldg: "214", mobile: "053-238-2304", email: "hrehman@saeslearning.com" },
+        { last: "Russell", first: "Zion (8th Sci)", pa: "135", phone: "877-1421", rm: "101", bldg: "210", mobile: "053-271-0126", email: "zrussell@saeslearning.com" },
+        { last: "Russell", first: "Zion (Robotics)", pa: "", phone: "873-8435", rm: "210", bldg: "223", mobile: "053-271-0126", email: "zrussell@saeslearning.com" },
+        { last: "Scotchburn", first: "Doug", pa: "", phone: "877-9724", rm: "802", bldg: "214", mobile: "053-633-4617", email: "dscotchburn@saeslearning.com" },
+        { last: "Shihab", first: "Hanadi", pa: "122", phone: "877-1588", rm: "1", bldg: "224", mobile: "050-924-8932", email: "hshihab@saeslearning.com" },
+        { last: "Souza", first: "Rachel", pa: "", phone: "872-4037", rm: "403", bldg: "223", mobile: "050-642-7985", email: "rsouza@saeslearning.com" },
+        { last: "Sutterlin", first: "Erich", pa: "AP", phone: "873-5378", rm: "407", bldg: "214", mobile: "055-604-2804", email: "esutterlin@saeslearning.com" },
+        { last: "Sutterlin", first: "Olesia", pa: "", phone: "873-8486", rm: "206", bldg: "223", mobile: "050-687-2976", email: "osutterlin@saeslearning.com" },
+        { last: "Taleb-Agha", first: "Maysann", pa: "FO", phone: "872-2137", rm: "FO", bldg: "214", mobile: "055-514-6420", email: "mtalebagha@saeslearning.com" },
+        { last: "Troupe", first: "Ivorie", pa: "183", phone: "877-1439", rm: "302", bldg: "214", mobile: "050-179-9151", email: "itroupe@saeslearning.com" },
+        { last: "Vallejo", first: "Liz", pa: "205", phone: "877-1607", rm: "104", bldg: "228", mobile: "053-224-1429", email: "evallejo@saeslearning.com" },
+        { last: "Yoo", first: "Jennifer", pa: "213", phone: "872-0631", rm: "204", bldg: "228", mobile: "055-349-6308", email: "jenyoo@saeslearning.com" },
+        { last: "Zimmer", first: "Amy", pa: "166", phone: "877-1428", rm: "204", bldg: "210", mobile: "050-084-5817", email: "azimmer@saeslearning.com" },
+        { last: "Rice", first: "Stephanie (Aide/Sub)", pa: "201", phone: "872-0688", rm: "101A", bldg: "228", mobile: "055-690-7496", email: "sbrice@saeslearning.com" },
+        { last: "Tech (Central Office)", first: "Support", pa: "297", phone: "872-2551", rm: "5", bldg: "224", mobile: "055-877-1233", email: "dha_techfacilitators@saeslearning.com" },
+        { last: "ACCEL", first: "Ryan", pa: "", phone: "", rm: "", bldg: "222", mobile: "055-877-1233", email: "rgleason@saeslearning.com" },
+        { last: "ACCEL", first: "Rawan", pa: "", phone: "", rm: "", bldg: "222", mobile: "055-911-4804", email: "rbazaid@saeslearning.com" },
+        { last: "ACCEL", first: "Abdulmohsen", pa: "", phone: "", rm: "", bldg: "222", mobile: "054-953-3532", email: "" }
+    ];
+
+    const facilitiesData = [
+        { name: "Lunch Room", bldg: "214", rm: "918", pa: "189", phone: "877-1593" },
+        { name: "Bldg 214 AV Room", bldg: "214", rm: "514", pa: "194", phone: "—" },
+        { name: "Design Lab #2", bldg: "214", rm: "516", pa: "195", phone: "877-1624" },
+        { name: "Future Lab (Rm 504)", bldg: "214", rm: "301", pa: "106", phone: "877-1348" },
+        { name: "Aeroponics Classroom", bldg: "214", rm: "519-521", pa: "152", phone: "877-1547" },
+        { name: "Bldg 214 Aide Room", bldg: "214", rm: "502", pa: "272", phone: "877-1321" },
+        { name: "PD Lounge", bldg: "214", rm: "801A & B", pa: "252", phone: "876-6238" },
+        { name: "Coffee Room / Faculty Lounge", bldg: "222", rm: "803", pa: "255", phone: "877-9725" },
+        { name: "ACCEL Classroom", bldg: "222", rm: "163 / 616 / 617", pa: "112", phone: "877-1225" },
+        { name: "MPR Room 626", bldg: "222", rm: "626", pa: "114 & 142", phone: "—" },
+        { name: "Health Waiting Room", bldg: "210", rm: "106", pa: "140", phone: "873-8211" },
+        { name: "Choir Room", bldg: "210", rm: "115", pa: "162", phone: "877-1418" },
+        { name: "DJ Room / Rock Box", bldg: "—", rm: "—", pa: "—", phone: "877-1652" },
+        { name: "3rd St Fitness Center", bldg: "3rd St", rm: "—", pa: "—", phone: "872-0419" },
+        { name: "3rd St Racquetball", bldg: "3rd St", rm: "—", pa: "—", phone: "872-3601" },
+        { name: "3rd St Pool", bldg: "3rd St", rm: "—", pa: "—", phone: "872-0563" },
+        { name: "3rd St Gate 47", bldg: "Gate 47", rm: "—", pa: "—", phone: "872-1354" },
+        { name: "IBIS Gate 46", bldg: "Gate 46", rm: "—", pa: "—", phone: "877-1441" },
+        { name: "DMS Emergency Janitor 24/7", bldg: "Emergency", rm: "—", pa: "—", phone: "050-136-3138" },
+        { name: "AC / Fire Protection", bldg: "Emergency", rm: "—", pa: "—", phone: "055-444-3057 / 050-680-3991" }
+    ];
+
+    const groupEmails = [
+        "DHA_Admin@saeslearning.com", "DHA_Staff@saeslearning.com", "DHA_Office_Staff@saeslearning.com",
+        "DHAAttendance@saeslearning.com", "DHA_Maintenance@saeslearning.com", "DHA_Registrars@saeslearning.com",
+        "DHA_Counselors@saeslearning.com", "DHA_TechFacilitators@saeslearning.com", "DHA_Teacher_Aides@saeslearning.com",
+        "DHA214_Teacher_Aides@saeslearning.com", "DHA_Grade_5_Teachers@saeslearning.com", "DHA_Grade_6_Teachers@saeslearning.com",
+        "DHA_Grade_7_Teachers@saeslearning.com", "DHA_Grade_8_Teachers@saeslearning.com", "DHA_Grade_9_Teachers@saeslearning.com",
+        "DHA_Middle_School_LA_Teachers@saeslearning.com", "DHA_Middle_School_Math_Teachers@saeslearning.com",
+        "DHA_Middle_School_Science_Teachers@saeslearning.com", "DHA_Middle_School_Social_Studies_Teachers@saeslearning.com",
+        "DHA_French_Teachers@saeslearning.com", "DHA_Arabic_Teachers@saeslearning.com", "DHA_Spanish_Teachers@saeslearning.com",
+        "DHA_Art_Teachers@saeslearning.com", "DHA_Music_Teachers@saeslearning.com", "DHA_PE_Teachers@saeslearning.com",
+        "DHA_Health_Teachers@saeslearning.com", "DHA_Nurses@saeslearning.com", "DHA_LMC_Staff@saeslearning.com",
+        "DHA_Destiny_Admin@saeslearning.com", "dha_classifieds@saeslearning.com", "DHA_SST@saeslearning.com",
+        "DHA_ESL_Teachers@saeslearning.com", "DHA_Instructional_Coaches@saeslearning.com"
+    ];
+
+    const grid = document.getElementById('directoryGrid');
+    const searchInput = document.getElementById('searchInput');
+    const bldgFilter = document.getElementById('bldgFilter');
+    const resultCount = document.getElementById('resultCount');
+    const viewButtons = document.querySelectorAll('.view-btn');
+    const sortState = { key: 'last', direction: 'asc' };
+
+    function formatPhone(phone) {
+        return phone;
+    }
+
+    function setStaffView(view) {
+        grid.classList.toggle('list-view', view === 'list');
+        viewButtons.forEach(button => {
+            const active = button.dataset.view === view;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        });
+    }
+
+    function compareStaff(a, b) {
+        const values = {
+            last: [a.last, b.last],
+            first: [a.first, b.first],
+            role: [a.role || 'Teacher', b.role || 'Teacher'],
+            building: [a.bldg, b.bldg],
+            room: [a.rm, b.rm],
+            pa: [a.pa, b.pa],
+        };
+        const [left, right] = values[sortState.key];
+        const comparison = left.localeCompare(right, undefined, { numeric: true, sensitivity: 'base' });
+        return sortState.direction === 'asc' ? comparison : -comparison;
+    }
+
+    function sortHeading(key, label, align = 'left') {
+        const active = sortState.key === key;
+        const className = `sort-button${active ? ' active' : ''}${active && sortState.direction === 'desc' ? ' desc' : ''}`;
+        const direction = active ? (sortState.direction === 'asc' ? 'ascending' : 'descending') : 'none';
+        return `<button class="${className}" type="button" data-sort="${key}" data-align="${align}" aria-label="Sort by ${label}, currently ${direction}">${label}</button>`;
+    }
+
+    function renderStaff() {
+        const query = searchInput.value.toLowerCase().trim();
+        const bldg = bldgFilter.value;
+
+        const filtered = staffData.filter(person => {
+            const matchesBldg = bldg === 'ALL' || person.bldg === bldg;
+            const fullString = `${person.first} ${person.last} ${person.role || 'Teacher'} ${person.rm} ${person.bldg} ${formatPhone(person.phone)} ${person.mobile} ${person.email} ${person.pa}`.toLowerCase();
+            const matchesQuery = fullString.includes(query);
+            return matchesBldg && matchesQuery;
+        }).sort(compareStaff);
+
+        resultCount.textContent = `Showing ${filtered.length} of ${staffData.length} staff entries`;
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<div class="empty-state">No faculty or staff matched your search criteria. Try clearing filters.</div>`;
+            return;
+        }
+
+        const header = `
+            <div class="directory-header">
+                ${sortHeading('last', 'Last Name')}
+                ${sortHeading('first', 'First Name')}
+                ${sortHeading('role', 'Role')}
+                ${sortHeading('building', 'Building')}
+                ${sortHeading('room', 'Room')}
+                ${sortHeading('pa', 'PA')}
+                <span class="directory-label">Contact</span>
+            </div>`;
+
+        grid.innerHTML = header + filtered.map(p => `
+            <div class="staff-card">
+                <div class="card-header">
+                    <div class="name-block">
+                        <div class="staff-name">${p.first} ${p.last}</div>
+                    </div>
+                </div>
+                <div class="staff-field staff-last">${p.last}</div>
+                <div class="staff-field staff-first">${p.first}</div>
+                <div class="staff-field staff-role">${p.role || 'Teacher'}</div>
+                <div class="staff-field staff-location">${p.bldg || '—'}</div>
+                <div class="staff-field staff-location">${p.rm || '—'}</div>
+                <div class="staff-field staff-location">${p.pa || '—'}</div>
+                <div class="location-tags">
+                    ${p.bldg ? `<span class="badge badge-bldg">Bldg ${p.bldg}</span>` : ''}
+                    ${p.rm ? `<span class="badge badge-rm">Rm ${p.rm}</span>` : ''}
+                    ${p.pa ? `<span class="badge badge-pa">PA ${p.pa}</span>` : ''}
+                </div>
+                <div class="card-details">
+                    ${p.phone ? `
+                    <div class="detail-row">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <span> <strong>${formatPhone(p.phone)}</strong></span>
+                    </div>` : ''}
+                    ${p.mobile ? `
+                    <div class="detail-row">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                        <span>${p.mobile}</span>
+                    </div>` : ''}
+                    ${p.email ? `
+                    <div class="detail-row">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <a href="mailto:${p.email}" title="${p.email}">${p.email}</a>
+                    </div>` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderFacilities() {
+        const facilitiesGrid = document.getElementById('facilitiesGrid');
+        facilitiesGrid.innerHTML = facilitiesData.map(f => `
+            <div class="info-card">
+                <h3>${f.name}</h3>
+                <p><strong>Building:</strong> ${f.bldg} &nbsp;|&nbsp; <strong>Room:</strong> ${f.rm}</p>
+                <p><strong>Phone:</strong> ${formatPhone(f.phone)} &nbsp;|&nbsp; <strong>PA:</strong> ${f.pa}</p>
+            </div>
+        `).join('');
+    }
+
+    function renderGroups() {
+        const groupsGrid = document.getElementById('groupsGrid');
+        groupsGrid.innerHTML = groupEmails.map(email => `
+            <div class="email-pill">
+                <a href="mailto:${email}" style="color: var(--primary); text-decoration: none; font-weight: 500; overflow: hidden; text-overflow: ellipsis;">${email}</a>
+                <button class="copy-btn" onclick="copyEmail('${email}', this)">Copy</button>
+            </div>
+        `).join('');
+    }
+
+    function renderPrintDocument() {
+        const documentContent = document.getElementById('printDocument');
+        documentContent.replaceChildren();
+        const title = document.createElement('h1');
+        title.textContent = 'Dhahran Middle School Directory';
+        documentContent.append(title);
+
+        function addPrintSection(heading, columns, rows) {
+            const section = document.createElement('section');
+            const sectionTitle = document.createElement('h2');
+            sectionTitle.textContent = `${heading} (${rows.length})`;
+            const wrap = document.createElement('div');
+            wrap.className = 'print-table-wrap';
+            const table = document.createElement('table');
+            table.className = 'print-table';
+            const headerRow = table.createTHead().insertRow();
+            columns.forEach(column => {
+                const cell = document.createElement('th');
+                cell.scope = 'col';
+                cell.textContent = column;
+                headerRow.append(cell);
+            });
+            const body = table.createTBody();
+            rows.forEach(values => {
+                const row = body.insertRow();
+                values.forEach(value => {
+                    row.insertCell().textContent = value || '\u2014';
+                });
+            });
+            wrap.append(table);
+            section.append(sectionTitle, wrap);
+            documentContent.append(section);
+            return table;
+        }
+
+        const staff = [...staffData].sort((a, b) =>
+            a.last.localeCompare(b.last) || a.first.localeCompare(b.first));
+        const staffTable = addPrintSection('Faculty & Staff',
+            ['Last Name', 'First Name', 'Role', 'Building', 'Room', 'PA', 'Phone', 'Mobile', 'Email'],
+            staff.map(p => [p.last, p.first, p.role || 'Teacher', p.bldg, p.rm, p.pa, formatPhone(p.phone), p.mobile, p.email]));
+        staffTable.classList.add('staff-print-table');
+        addPrintSection('Rooms & Facilities', ['Location', 'Building', 'Room', 'PA', 'Phone'],
+            facilitiesData.map(f => [f.name, f.bldg, f.rm, f.pa, formatPhone(f.phone)]));
+        const groupSection = document.createElement('section');
+        groupSection.className = 'group-print-section';
+        const groupTitle = document.createElement('h2');
+        groupTitle.textContent = `Group Emails (${groupEmails.length})`;
+        const emailList = document.createElement('ul');
+        emailList.className = 'print-email-list';
+        groupEmails.forEach(email => {
+            const item = document.createElement('li');
+            item.textContent = email;
+            emailList.append(item);
+        });
+        groupSection.append(groupTitle, emailList);
+        documentContent.append(groupSection);
+    }
+
+    const printDialog = document.getElementById('printDialog');
+    document.getElementById('openPrintPreview').addEventListener('click', () => {
+        renderPrintDocument();
+        printDialog.showModal();
+    });
+    document.getElementById('closePrintPreview').addEventListener('click', () => printDialog.close());
+    document.getElementById('printDirectory').addEventListener('click', () => window.print());
+    let reopenPrintPreview = false;
+    window.addEventListener('beforeprint', () => {
+        renderPrintDocument();
+        // Leave the modal top layer so the document can paginate normally.
+        reopenPrintPreview = printDialog.open;
+        if (reopenPrintPreview) printDialog.close();
+    });
+    window.addEventListener('afterprint', () => {
+        if (reopenPrintPreview) printDialog.showModal();
+        reopenPrintPreview = false;
+    });
+
+    function copyEmail(email, btn) {
+        navigator.clipboard.writeText(email);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1500);
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    searchInput.addEventListener('input', renderStaff);
+    bldgFilter.addEventListener('change', renderStaff);
+    viewButtons.forEach(button => {
+        button.addEventListener('click', () => setStaffView(button.dataset.view));
+    });
+    grid.addEventListener('click', event => {
+        const button = event.target.closest('[data-sort]');
+        if (!button) return;
+        const key = button.dataset.sort;
+        sortState.direction = sortState.key === key && sortState.direction === 'asc' ? 'desc' : 'asc';
+        sortState.key = key;
+        renderStaff();
+    });
+
+    renderStaff();
+    renderFacilities();
+    renderGroups();
+</script>
+
+</body>
+</html>
